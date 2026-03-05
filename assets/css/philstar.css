@@ -1,0 +1,267 @@
+/* ===== Philstar Autoworks – Global Design System ===== */
+:root {
+    --primary-blue: #3498db;
+    --primary-blue-dark: #2980b9;
+    --primary-red: #e74c3c;
+    --primary-red-dark: #c0392b;
+    --dark-gray: #2c3e50;
+    --medium-gray: #34495e;
+    --light-gray: #ecf0f1;
+    --white: #ffffff;
+    --shadow: 0 5px 15px rgba(0,0,0,0.1);
+    --border-radius: 10px;
+    --font-main: 'Segoe UI', 'Arial', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-main);
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #e8edf5 100%);
+    color: var(--dark-gray);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    flex: 1;
+}
+
+/* ===== Navigation Bar ===== */
+.navbar {
+    background: var(--dark-gray);
+    color: white;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.5rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo i {
+    color: var(--primary-red);
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-links a:hover {
+    color: var(--primary-red);
+}
+
+.btn-login {
+    background: var(--primary-red);
+    padding: 8px 20px;
+    border-radius: 5px;
+    color: white !important;
+}
+
+.btn-login:hover {
+    background: var(--primary-red-dark);
+    color: white !important;
+}
+
+.btn-dashboard {
+    background: var(--primary-blue);
+    padding: 8px 20px;
+    border-radius: 5px;
+    color: white !important;
+}
+
+.btn-dashboard:hover {
+    background: var(--primary-blue-dark);
+}
+
+/* ===== Buttons ===== */
+.btn {
+    display: inline-block;
+    padding: 12px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn-primary {
+    background: var(--primary-red);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: var(--primary-red-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-secondary {
+    background: var(--primary-blue);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: var(--primary-blue-dark);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid white;
+    color: white;
+}
+
+.btn-outline:hover {
+    background: white;
+    color: var(--dark-gray);
+}
+
+/* ===== Cards & Sections ===== */
+.card {
+    background: white;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    padding: 25px;
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.section-title {
+    font-size: 32px;
+    margin-bottom: 30px;
+    position: relative;
+    padding-bottom: 15px;
+    color: var(--dark-gray);
+}
+
+.section-title:after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: var(--primary-red);
+}
+
+/* ===== Forms ===== */
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--dark-gray);
+}
+
+.form-group label .required {
+    color: var(--primary-red);
+}
+
+.form-control {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(52,152,219,0.1);
+}
+
+.form-control.error {
+    border-color: var(--primary-red);
+}
+
+.error-message {
+    color: var(--primary-red);
+    font-size: 14px;
+    margin-top: 5px;
+    display: none;
+}
+
+/* ===== Status Badges ===== */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: capitalize;
+}
+
+.status-pending { background: #ffeaa7; color: #d63031; }
+.status-confirmed { background: #a29bfe; color: #2d3436; }
+.status-in-progress { background: #74b9ff; color: #2d3436; }
+.status-completed { background: #55efc4; color: #2d3436; }
+.status-cancelled { background: #fab1a0; color: #2d3436; }
+
+/* ===== Footer ===== */
+.footer {
+    background: var(--dark-gray);
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    margin-top: 40px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+    .navbar .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero h1 { font-size: 36px; }
+}
